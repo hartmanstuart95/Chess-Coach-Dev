@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chess Coach DEV v0.9.7.0</title>
+<title>Chess Coach DEV v1.0.0</title>
 <style>
 :root{
   --bg:#0d0c13;--panel:#181622;--text:#f9f7ff;--muted:#aaa6bb;
@@ -530,34 +530,33 @@ button:hover:not(:disabled){border-color:#9b6cff}
 @media(max-width:560px){.threatResults{grid-template-columns:1fr}.threatResult.wide{grid-column:auto}}
 @media(max-width:560px){.openingPracticeOptions{grid-template-columns:1fr}.openingPracticeActions button{min-height:44px}}
 @media(max-width:620px){.dashboardStats{grid-template-columns:1fr 1fr}.chessComConnect{grid-template-columns:1fr 1fr}.chessComConnect input{grid-column:1/-1}.recentForm{grid-template-columns:1fr 1fr}.dashboardFocusRow{grid-template-columns:105px 1fr 24px}}
-.appearance{display:flex;justify-content:flex-end;margin-bottom:8px}
-.appearance label,.engineCompare label{font-size:13px;color:var(--muted)}
-.appearance select,.engineCompare select{background:var(--panel);color:var(--text);border:1px solid #84746d;border-radius:8px;padding:8px;font:inherit}
-.engineCompare .row{align-items:center;margin-bottom:8px}
-.comparisonLines{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
-.comparisonLines li{background:var(--panel);border:1px solid #84746d;border-radius:8px;padding:8px;overflow-wrap:anywhere}
-.comparisonLines strong{display:block;margin-bottom:4px}
-body:not([data-theme="purple"]){
-  --bg:#211d18;--panel:#302920;--text:#faf0df;--muted:#d0bea5;
-  --light:#ebdcc0;--dark:#ad8450;--sel:#f8db91;--last:#f8db91;--best:#78b17c;
-  background:radial-gradient(circle at 76% -10%,#453522 0,transparent 42%),var(--bg)
-}
-body:not([data-theme="purple"]) :is(.card,.currentMoveCard,.tryLinePanel,.positionSetupPanel,.botGamePanel){background:linear-gradient(145deg,#362d22,#28231c);border-color:#76614a}
-body:not([data-theme="purple"]) :is(button,.tabBtn,.engineStat,.pv,.aiCoachPanel,textarea,.libraryPosition,.dashboardStat,.threatResult,.openingPracticePanel,.tryLineStat,.tryLineMoves){background:#302920;border-color:#76614a}
-body:not([data-theme="purple"]) :is(button.primary,.activeTab,.activeFocus,.selectedChoice,.tryLineLaunch,.aiCoachExplain){background:#8e632e;border-color:#b38a54;color:#fff8ed}
-body:not([data-theme="purple"]) :is(.badge,.openingPracticeLine,.tryLineNotice){color:#f2d39e}
-body:not([data-theme="purple"]) .badge{background:#4b3926}
-body:not([data-theme="purple"]) .dot{background:#f5d58cd9}
-body:not([data-theme="purple"]) .sq.last::after{background:#f8db9140}
-body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{outline-color:#f8db91}
 </style>
+<link rel="stylesheet" href="./grandmaster.css">
 </head>
 <body>
 <div class="wrap">
-<div class="appearance"><label>Theme <select id="appearanceTheme"><option value="ochre">Beige / Ochre</option><option value="purple">Purple</option></select></label></div>
-<h1>Chess Coach DEV v0.9.7.0</h1>
-<div class="sub">Explore alternatives safely with Try a Line.</div>
-
+<header class="mast">
+  <h1><svg aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M12 43c1-9 13-12 13-24L10 31l-6-4 2-6 10-11 1-7 5 5 5-4 1 6c11 6 13 18 10 33z"/>
+    <path d="M29 7Q47 15 43 37M14 43h25"/><circle cx="17" cy="15" r="1.6" fill="currentColor" stroke="none"/>
+  </svg>Chess Coach</h1>
+  <nav class="mainNav" aria-label="Workspace">
+    <button class="tabBtn activeTab" data-tab="gameTab" aria-current="page">Game</button>
+    <button class="tabBtn" data-tab="engineTab">Analysis</button>
+    <button class="tabBtn" data-tab="coachTab">Coach</button>
+    <button class="tabBtn" data-tab="trainTab">Training</button>
+    <button class="tabBtn" data-tab="dashboardTab">Progress</button>
+  </nav>
+  <details class="settings">
+    <summary aria-label="Settings" title="Settings"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 2h4l.7 2.6 2 .9 2.5-1.2 2.1 3.5-2 2 .1 2.2 2.3 1.7-1.5 3.8-2.8-.4-1.7 1.4-.2 2.9-4 .6-1-2.6-2.1-.7-2.4 1.5-2.6-3.1 1.6-2.4-.4-2.2-2.5-1.3 1-4 2.8.1 1.7-1.5z"/><circle cx="12" cy="12" r="3.6"/>
+    </svg></summary>
+    <div class="settingsMenu"><div class="appearance"><label>Theme <select id="appearanceTheme"><option value="ochre">Beige / Ochre</option><option value="purple">Purple</option></select></label></div>
+      <button id="reloadLatestBtn" title="Force Safari to request the newest GitHub Pages build">↻ Reload Latest</button>
+      <small>DEV · v1.0.0</small>
+    </div>
+  </details>
+</header>
 <div class="layout">
   <div class="leftPane">
     <div class="boardArea">
@@ -570,12 +569,20 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
     </div>
     </div>
     <nav class="reviewNav" aria-label="PGN move navigation">
-      <button id="startMoveBtn" title="Go to the initial position">|◀ Start</button>
-      <button id="previousMoveBtn">← Previous</button>
+      <button id="flipBtn" aria-label="Flip board"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 14-4l2 3m0-6v6h-6M20 13a8 8 0 0 1-14 4l-2-3m0 6v-6h6"/></svg></button>
+      <button id="startMoveBtn" title="Go to the initial position" aria-label="Start"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M18 5l-8 7 8 7"/></svg></button>
+      <button id="previousMoveBtn" aria-label="Previous"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-8 7 8 7"/></svg></button>
       <div id="moveIndicator" class="moveIndicator" aria-live="polite">Move 0 of 0</div>
-      <button id="nextMoveBtn">Next →</button>
-      <button id="endMoveBtn" title="Go to the final position">End ▶|</button>
+      <button id="nextMoveBtn" aria-label="Next"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l8 7-8 7"/></svg></button>
+      <button id="endMoveBtn" title="Go to the final position" aria-label="End"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5v14M6 5l8 7-8 7"/></svg></button>
     </nav>
+    <div class="toolbar">
+      <button id="tryLineBtn" class="tryLineLaunch">Try a Line</button>
+      <button id="engineHelpBtn" aria-pressed="true">Stockfish: ON</button>
+      <button id="setupPositionBtn">Set Up Position</button>
+      <button id="undoBtn">Undo</button>
+      <button id="resetBtn">Reset</button>
+    </div>
     <section id="currentMoveCard" class="currentMoveCard" aria-live="polite">
       <div class="learningHeading">Load a PGN to begin move-by-move review</div>
       <div class="small">Your current move’s coaching will appear here.</div>
@@ -593,15 +600,6 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
         <div class="materialLabel">Material</div>
         <div id="materialScore" class="materialScore materialEqual">Equal</div>
       </div>
-    </div>
-    <div class="toolbar">
-      <button id="tryLineBtn" class="tryLineLaunch">♟ Try a Line</button>
-      <button id="engineHelpBtn" aria-pressed="true">Stockfish: ON</button>
-      <button id="setupPositionBtn">Set Up Position</button>
-      <button id="flipBtn">Flip board</button>
-      <button id="undoBtn">Undo</button>
-      <button id="resetBtn">Reset</button>
-      <button id="reloadLatestBtn" title="Force Safari to request the newest GitHub Pages build">↻ Reload Latest</button>
     </div>
     <section id="positionSetupPanel" class="positionSetupPanel" aria-live="polite">
       <div class="tryLineTitle">Set Up Position</div>
@@ -626,19 +624,32 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
       <div id="botGameMoves" class="tryLineMoves">No moves yet.</div>
       <div class="row setupActions"><button id="botTakeback">Take Back</button><button id="botRestart">Restart Position</button><button id="botEnd">End Practice</button></div>
     </section>
+    <div id="status" class="status"></div>
+    <div id="feedback" class="small" aria-live="polite">Tap a piece to see legal moves.</div>
+  </div>
+
+  <div class="rightPane">
     <section id="tryLinePanel" class="tryLinePanel" aria-live="polite">
-      <div class="tryLineTitle">Try a Line — experimental moves do not change your original game.</div>
+      <div class="lineHeader"><span class="eyebrow">Try a Line</span>
+        <button id="tryLineExit" aria-label="Exit Try a Line" title="Exit Try a Line">×</button>
+      </div>
+      <h2 id="lineOpening"></h2>
+      <div id="lineTurn"></div>
+      <div id="tryLineMoves" class="tryLineMoves" aria-label="Experimental variation"></div>
+      <div class="lineHeader">
+        <button id="lineEngine" aria-pressed="false">Stockfish: OFF</button>
+        <button id="tryLineRestart">Restart line</button>
+      </div>
       <div id="tryLineStatus" class="tryLineNotice small">Stockfish is preparing the starting position…</div>
       <div class="tryLineStats engineAdvice">
         <div class="tryLineStat"><div class="engineLabel">Starting move</div><div id="tryLineStartMove" class="tryLineValue">—</div></div>
         <div class="tryLineStat"><div class="engineLabel">Current evaluation</div><div id="tryLineEval" class="tryLineValue">—</div></div>
         <div class="tryLineStat"><div class="engineLabel">Change from start</div><div id="tryLineDelta" class="tryLineValue">—</div></div>
+        <div class="tryLineStat" id="lineFallback"><div class="engineLabel">Best</div><div id="tryLineBest" class="tryLineValue">—</div></div>
       </div>
-      <div class="engineLabel" style="margin-top:10px">Experimental variation</div>
-      <div id="tryLineMoves" class="tryLineMoves">No experimental moves yet.</div>
-      <div class="engineAdvice"><div class="engineLabel" style="margin-top:10px">Stockfish recommended response</div>
-      <div id="tryLineBest" class="tryLineValue">—</div></div>
+      <ol id="lineRanks" class="comparisonLines engineAdvice" aria-label="Stockfish lines"></ol>
       <div class="aiCoachPanel">
+        <div class="coachTitle">✦ AI Coach</div>
         <div class="aiCoachSetup">
           <button id="aiCoachConnect" type="button">Connect AI Coach</button>
           <span id="aiCoachConnection" class="small">Access code required</span>
@@ -648,31 +659,26 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
           <button id="aiCoachTokenSave" type="button">Save privately</button>
           <button id="aiCoachTokenRemove" type="button">Remove</button>
         </div>
-        <button id="explainLineBtn" type="button" class="explainLineBtn" disabled>✨ Explain This Line</button>
+        <button id="explainLineBtn" type="button" class="explainLineBtn" disabled>Explain This Line</button>
         <div id="aiCoachResult" class="aiCoachResult" aria-live="polite"></div>
-        <div class="aiCoachDisclaimer">Stockfish supplies every move and evaluation. AI Coach only explains those verified facts.</div>
+        <div class="aiCoachDisclaimer">AI Coach explains Stockfish’s moves and evaluations.</div>
       </div>
       <div class="tryLineControls">
         <button id="tryLineRetry" hidden>Retry Stockfish</button>
-        <button id="tryLineUndo">Undo Move</button><button id="tryLineRestart">Restart Line</button>
-        <button id="tryLineExit">Exit Try a Line</button><button id="tryLineReturn" class="primary">Return to Game</button>
+        <button id="tryLineUndo">Undo move</button>
+        <button id="tryLineReturn" class="primary">Return to game</button>
       </div>
     </section>
-    <div id="status" class="status"></div>
-    <div id="feedback" class="small" aria-live="polite">Tap a piece to see legal moves.</div>
-  </div>
-
-  <div class="rightPane">
-    <div class="tabs">
-      <button class="tabBtn activeTab" data-tab="gameTab">Game</button>
-      <button class="tabBtn" data-tab="engineTab">Engine</button>
-      <button class="tabBtn" data-tab="reviewTab">Review</button>
-      <button class="tabBtn" data-tab="coachTab">Coach</button>
-      <button class="tabBtn" data-tab="trainTab">Train</button>
+    <div class="workspace">
+    <nav class="subNav" id="coachNav" aria-label="Coaching" hidden>
+      <button class="tabBtn" data-tab="coachTab">Move coach</button>
+      <button class="tabBtn" data-tab="reviewTab">Game review</button>
+    </nav>
+    <nav class="subNav" id="trainNav" aria-label="Training" hidden>
+      <button class="tabBtn" data-tab="trainTab">Lessons</button>
       <button class="tabBtn" data-tab="middleTab">Middlegame</button>
       <button class="tabBtn" data-tab="practiceTab">Practice</button>
-      <button class="tabBtn" data-tab="dashboardTab">Dashboard</button>
-    </div>
+    </nav>
     <div id="gameTab" class="tabPane activePane"><div class="card">
       <div class="badge">PGN</div>
       <strong> Load a game</strong>
@@ -690,7 +696,7 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
       </div>
     </div>
 
-    <div class="card" id="openingCoachCard">
+    <div class="card" id="openingCoachCard" hidden>
       <div class="badge">OPENING COACH</div>
       <strong id="openingName">Load a PGN to identify the opening.</strong>
       <div id="openingEco" class="small" style="margin-top:4px"></div>
@@ -1003,11 +1009,12 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
       </div>
     </div>
 
-<div class="card">
-      <strong>Current position</strong>
+    </div>
+    <details class="positionInfo">
+      <summary>Current position</summary>
       <div class="small">FEN</div>
       <div id="fen" style="word-break:break-all;margin-top:5px"></div>
-    </div>
+    </details>
   </div>
 </div>
 </div>
@@ -1564,14 +1571,14 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
 
   function applyEngineHelpUi(){
     document.body.classList.toggle('engineHelpOff',!engineHelpEnabled);
-    ['engineHelpBtn','engineHelpTabBtn'].forEach(id=>{const btn=document.getElementById(id);if(btn){btn.textContent='Stockfish: '+(engineHelpEnabled?'ON':'OFF');btn.setAttribute('aria-pressed',String(engineHelpEnabled));}});
+    ['engineHelpBtn','engineHelpTabBtn','lineEngine'].forEach(id=>{const btn=document.getElementById(id);if(btn){btn.textContent='Stockfish: '+(engineHelpEnabled?'ON':'OFF');btn.setAttribute('aria-pressed',String(engineHelpEnabled));}});
     ['analyzeBtn','restartEngineBtn','autoAnalyze','reviewMoveBtn','analyzeGameBtn'].forEach(id=>{const el=document.getElementById(id);if(el&&!tryLine)el.disabled=!engineHelpEnabled;});
     if(!engineHelpEnabled){clearEngineDisplay();document.getElementById('engineStatus').textContent='Study Mode • Stockfish help is off.';if(tryLine){tryLine.locked=false;document.getElementById('tryLineStatus').textContent='Study Mode • Explore the line, then turn Stockfish on for feedback.';}}
   }
 
   function setEngineHelp(enabled,persist=true){
     engineHelpEnabled=Boolean(enabled);
-    if(!engineHelpEnabled&&!botGame)cancelEngineAdvice();
+    if(!engineHelpEnabled&&!botGame){cancelEngineAdvice();if(tryLine)clearAiCoachExplanation();}
     if(persist)saveEnginePreference();
     applyEngineHelpUi();renderTryLine();render();scheduleSessionSave();
     if(engineHelpEnabled){
@@ -1667,19 +1674,26 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
 
   function renderTryLine(){
     const panel=document.getElementById('tryLinePanel');
+    document.body.classList.toggle('inLine',Boolean(tryLine));
     panel.classList.toggle('active',Boolean(tryLine));
+    if(!tryLine||!engineHelpEnabled||tryLine.locked||tryLine.analysisFailed){
+      document.getElementById('lineRanks').replaceChildren();
+      document.getElementById('lineFallback').hidden=false;
+    }
     if(!tryLine)return;
     document.getElementById('tryLineRetry').hidden=!tryLine.analysisFailed;
     document.getElementById('tryLineStartMove').textContent=tryLine.startLabel;
     const moves=document.getElementById('tryLineMoves');
-    if(!tryLine.moves.length)moves.textContent='No experimental moves yet.';
+    if(!tryLine.moves.length)moves.textContent='Play a move to explore. Your game stays unchanged.';
     else{
       let number=tryLine.startFullmove, turn=tryLine.startTurn, text='';
       tryLine.moves.forEach(san=>{
         if(turn==='w'){text+=(text?' ':'')+number+'. '+san;turn='b';}
         else{text+=(text?' ':'')+(text?san:number+'… '+san);turn='w';number++;}
       });
-      moves.textContent=text;
+      const last=document.createElement('mark');
+      last.textContent=tryLine.moves.at(-1);
+      moves.replaceChildren(text.slice(0,-last.textContent.length),last);
     }
     document.getElementById('tryLineUndo').disabled=!tryLine.moves.length||tryLine.locked;
     document.getElementById('tryLineRestart').disabled=tryLine.locked;
@@ -1703,16 +1717,23 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
     result.replaceChildren();
     const heading=document.createElement('div');heading.className='aiCoachHeading';heading.textContent=state;result.appendChild(heading);
     if(state!=='Coaching explanation'||!data)return;
+    heading.textContent=data.lessonToRemember;
+    const takeaway=document.createElement('div');
+    takeaway.textContent=data.summary;
+    result.appendChild(takeaway);
+    const details=document.createElement('details');
+    const summary=document.createElement('summary');
+    summary.textContent='Full explanation';
+    details.appendChild(summary);
+    result.appendChild(details);
     const sections=[
-      ['What the line accomplishes',[data.summary,data.whatChanged]],
-      ['Why the moves work',[data.whatYouTried,data.opponentIdea,data.whyEnginePrefers]],
-      ['What the player should notice',[data.whatChanged,data.opponentIdea]],
-      ['One lesson to remember',[data.lessonToRemember]]
+      ['What changed',[data.whatChanged]],
+      ['Why the moves work',[data.whatYouTried,data.opponentIdea,data.whyEnginePrefers]]
     ];
     sections.forEach(([title,parts])=>{
       const section=document.createElement('div');section.className='aiCoachSection';
       const strong=document.createElement('strong');strong.textContent=title;section.appendChild(strong);
-      const body=document.createElement('div');body.textContent=parts.join(' ');section.appendChild(body);result.appendChild(section);
+      const body=document.createElement('div');body.textContent=parts.join(' ');section.appendChild(body);details.appendChild(section);
     });
   }
 
@@ -1805,6 +1826,20 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
     if(!tryLine)return;
     tryLine.analysisFailed=false;
     clearAiCoachExplanation();
+    if(game.game_over()){
+      tryLine.locked=false;
+      tryLine.currentEval=null;
+      tryLine.stockfishRecommendedResponseSan=null;
+      tryLine.stockfishPrincipalVariationSan=null;
+      bestMoveHighlight=null;
+      document.getElementById('lineRanks').replaceChildren();
+      document.getElementById('lineFallback').hidden=true;
+      document.getElementById('tryLineEval').textContent=game.in_checkmate()?'Mate':'Draw';
+      document.getElementById('tryLineDelta').textContent='—';
+      document.getElementById('tryLineStatus').textContent='Game over. Undo a move or return to your game.';
+      setEvalBar(game.in_checkmate()?(game.turn()==='w'?'-M':'M'):0);
+      renderTryLine();render();return;
+    }
     if(!engineHelpEnabled){tryLine.locked=false;tryLine.stockfishRecommendedResponseSan=null;tryLine.stockfishPrincipalVariationSan=null;bestMoveHighlight=null;renderTryLine();render();return;}
     tryLine.stockfishRecommendedResponseSan=null;
     tryLine.stockfishPrincipalVariationSan=null;
@@ -1814,6 +1849,9 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
     const status=document.getElementById('tryLineStatus');
     status.textContent=kind==='base'?'Stockfish is evaluating the starting position…':'Stockfish is analyzing the experimental position…';
     document.getElementById('tryLineBest').textContent='…';
+    document.getElementById('tryLineEval').textContent='…';
+    document.getElementById('tryLineDelta').textContent='—';
+    setEvalBar(0);
     renderTryLine();render();
     if(engineReady&&engine)requestEngineJob('tryline',game.fen(),12,0,tryLineGeneration,kind);
     else initEngine();
@@ -1831,6 +1869,7 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
       moves:[],baseEval:null,currentEval:null,stockfishRecommendedResponseSan:null,stockfishPrincipalVariationSan:null,locked:true
     };
     tryLineGeneration++;
+    window.scrollTo(0,0);
     clearTimeout(analysisTimer);
     cancelEngineAdvice();
     puzzleMode=false;pauseMode=false;
@@ -1843,7 +1882,6 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
     const pref=enginePreference();
     if(pref===null)setEngineHelp(false,false);else setEngineHelp(pref,false);
     renderTryLine();
-    if(engineHelpEnabled)initEngine();
     scheduleSessionSave();
   }
 
@@ -1878,6 +1916,7 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
     if(enginePreference()===null)engineHelpEnabled=saved.engineHelpEnabled!==false;
     applyEngineHelpUi();
     renderTryLine();render();
+    setEvalBar(saved.engineDisplay.eval);
     document.getElementById('evalValue').textContent=saved.engineDisplay.eval;
     document.getElementById('bestMoveValue').textContent=saved.engineDisplay.best;
     document.getElementById('pvValue').textContent=saved.engineDisplay.pv;
@@ -1889,9 +1928,17 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
 
   function switchTab(tabId){
     document.querySelectorAll('.tabPane').forEach(p=>p.classList.remove('activePane'));
-    document.querySelectorAll('.tabBtn').forEach(b=>b.classList.remove('activeTab'));
+    const parent={reviewTab:'coachTab',middleTab:'trainTab',practiceTab:'trainTab'}[tabId]||tabId;
+    document.getElementById('coachNav').hidden=parent!=='coachTab';
+    document.getElementById('trainNav').hidden=parent!=='trainTab';
+    document.querySelectorAll('.tabBtn').forEach(button=>{
+      const active=button.dataset.tab===(button.closest('.mainNav')?parent:tabId);
+      button.classList.toggle('activeTab',active);
+      if(active)button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
+    });
     document.getElementById(tabId)?.classList.add('activePane');
-    document.querySelector('.tabBtn[data-tab="'+tabId+'"]')?.classList.add('activeTab');
+
     if(tabId==='dashboardTab')renderProgressDashboard();
     scheduleSessionSave();
   }
@@ -2429,7 +2476,7 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
   function renderCurrentMoveLearning(){
     const card=document.getElementById('currentMoveCard');
     const indicator=document.getElementById('moveIndicator');
-    indicator.textContent='Move '+cursor+' of '+loadedMoves.length;
+    indicator.textContent=tryLine?'Line · '+tryLine.moves.length+(tryLine.moves.length===1?' move':' moves'):'Move '+cursor+' of '+loadedMoves.length;
     document.getElementById('startMoveBtn').disabled=cursor===0;
     document.getElementById('previousMoveBtn').disabled=cursor===0;
     document.getElementById('nextMoveBtn').disabled=cursor>=loadedMoves.length;
@@ -2539,6 +2586,11 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
     else if(!setupMode&&game.in_draw())txt+=' — Draw';
 
     statusEl.textContent=txt;
+    if(tryLine){
+      document.getElementById('lineTurn').textContent=txt;
+      document.getElementById('lineTurn').dataset.side=game.turn();
+      document.getElementById('lineOpening').textContent=findOpeningMatch(loadedMoves.slice(0,cursor).concat(tryLine.moves))?.name||'Study position';
+    }
     const displayedFen=setupMode?ChessPositionTools.buildFen(currentSetupPosition()):game.fen();
     fenEl.textContent=displayedFen;
     const threatResults=document.getElementById('threatResults');
@@ -2782,6 +2834,7 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
 
 
   const OPENING_BOOK=[
+    {name:'London System',eco:'D00',moves:['d4','d5','Bf4','Nf6']},
     {name:'London System',eco:'D02',moves:['d4','d5','Nf3','Nf6','Bf4','e6','e3','Bd6','Bg3','O-O','Bd3','c5']},
     {name:'London System',eco:'D02',moves:['d4','Nf6','Nf3','g6','Bf4','Bg7','e3','O-O','Be2','d6','O-O']},
     {name:'Jobava London',eco:'D00',moves:['d4','d5','Nc3','Nf6','Bf4']},
@@ -2813,9 +2866,9 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
     return (s||'').replace(/[+#?!]+$/g,'');
   }
 
-  function findOpeningMatch(){
-    if(!loadedMoves.length)return null;
-    const gm=loadedMoves.map(cleanOpeningSan);
+  function findOpeningMatch(moves=loadedMoves){
+    if(!moves.length)return null;
+    const gm=moves.map(cleanOpeningSan);
     let best=null;
     OPENING_BOOK.forEach(line=>{
       let matched=0;
@@ -2922,6 +2975,7 @@ body:not([data-theme="purple"]) :is(button,select,input,textarea):focus-visible{
   }
 
   function renderMoves(){
+    document.getElementById('openingCoachCard').hidden=!loadedMoves.length;
     if(!loadedMoves.length){
       movesEl.textContent='No moves yet.';
       return;
@@ -3029,7 +3083,7 @@ document.getElementById('flipBtn').addEventListener('click',()=>{
   });
 
   document.getElementById('sampleBtn').addEventListener('click',()=>{
-    pgnInput.value='[White "AFake46"]\\n[Black "sjh002"]\\n[Result "0-1"]\\n\\n1. e4 c5 2. c4 Nf6 3. f4 Nxe4 4. Nc3 Nf6 5. Nd5 Ne4 6. Bd3 Nd6 7. Nf3 e6 8. Ne5 exd5 9. cxd5 f6 10. Ng4 f5 11. Qe2+ Be7 12. Nf2 O-O 13. g4 Bh4 14. Rg1 Re8 15. gxf5 Rxe2+ 16. Kxe2 Qe7+ 17. Kf3 b6 18. f6 Qxf6 19. Ng4 Qd4 20. Be2 Qxd5+ 21. Ke3 Nf5# 0-1';
+    pgnInput.value='[White "AFake46"]\n[Black "sjh002"]\n[Result "0-1"]\n\n1. e4 c5 2. c4 Nf6 3. f4 Nxe4 4. Nc3 Nf6 5. Nd5 Ne4 6. Bd3 Nd6 7. Nf3 e6 8. Ne5 exd5 9. cxd5 f6 10. Ng4 f5 11. Qe2+ Be7 12. Nf2 O-O 13. g4 Bh4 14. Rg1 Re8 15. gxf5 Rxe2+ 16. Kxe2 Qe7+ 17. Kf3 b6 18. f6 Qxf6 19. Ng4 Qd4 20. Be2 Qxd5+ 21. Ke3 Nf5# 0-1';
     feedbackEl.textContent='Sample inserted. Tap Load PGN.';
     feedbackEl.className='small';
   });
@@ -3199,7 +3253,7 @@ document.getElementById('flipBtn').addEventListener('click',()=>{
     const tag=document.getElementById('evalTag');
     if(!black||!tag)return;
 
-    if(typeof value==='string'&&value.startsWith('M')){
+    if(typeof value==='string'&&/^-?M/.test(value)){
       const whiteWinning=!value.startsWith('-');
       black.style.height=whiteWinning?'8%':'92%';
       tag.textContent=value;
@@ -3838,10 +3892,15 @@ document.getElementById('flipBtn').addEventListener('click',()=>{
       document.getElementById('engineStatus').textContent='Engine ready.';
       if(engineJob&&engineJob.phase==='flushing'){
         engineJob.phase='searching';
+        const count=engineJob.owner==='tryline'?Math.min(3,game.moves().length):1;
+        engine.postMessage('setoption name MultiPV value '+Math.max(1,count));
+        if(engineJob.owner==='tryline')engineJob.ranks=new Map();
         engine.postMessage('position fen '+engineJob.fen);
         engine.postMessage('go depth '+engineJob.depth);
         return;
       }
+      // A redundant readyok from a cancelled search must not restart the active job.
+      if(engineJob)return;
       if(batchMode==='waiting'){
         batchMode='running';
         startBatchPosition();
@@ -3880,6 +3939,10 @@ document.getElementById('flipBtn').addEventListener('click',()=>{
         document.getElementById('engineStatus').textContent='Analyzing… depth '+lastEngineInfo.depth;
       }else if(job.owner==='tryline'){
         if(!tryLineJobMatches(job))return;
+        const entry=ChessEngineComparison.parseLine(line);
+        if(entry)job.ranks.set(entry.rank,entry);
+        // Only the primary variation may supply AI Coach facts or evaluation.
+        if(!entry||entry.rank!==1)return;
         parseEngineInfo(line,tryLineInfo);
         const liveEval=evaluationForFen(tryLineInfo,job.fen);
         if(liveEval)document.getElementById('tryLineEval').textContent=liveEval.label;
@@ -3926,7 +3989,7 @@ document.getElementById('flipBtn').addEventListener('click',()=>{
     if(job.owner==='tryline'){
       if(!tryLineJobMatches(job))return;
       const result=evaluationForFen(tryLineInfo,job.fen);
-      if(!result){retryEngineJob(job,'missing evaluation');return;}
+      if(!result||!valid.move||tryLineInfo.pv[0]!==bm){retryEngineJob(job,'missing or mismatched evaluation');return;}
       if(job.tryLineKind==='base')tryLine.baseEval=result;
       tryLine.currentEval=result;
       tryLine.locked=false;
@@ -3938,6 +4001,13 @@ document.getElementById('flipBtn').addEventListener('click',()=>{
       }
       document.getElementById('tryLineDelta').textContent=delta;
       document.getElementById('tryLineBest').textContent=valid.san;
+      setEvalBar(result.label);
+      const ranks=Array.from(job.ranks.values()).sort((a,b)=>a.rank-b.rank);
+      const rows=rankedRows(job.fen,ranks);
+      if(ranks[0]?.moves[0]===bm&&ranks[0].depth===tryLineInfo.depth&&rows.length){
+        document.getElementById('lineRanks').replaceChildren(...rows);
+        document.getElementById('lineFallback').hidden=true;
+      }
       tryLine.stockfishRecommendedResponseSan=valid.san;
       tryLine.stockfishPrincipalVariationSan=pvToSan(job.fen,tryLineInfo.pv);
       document.getElementById('tryLineStatus').textContent='Ready • Stockfish depth '+tryLineInfo.depth+'. Play another legal move.';
@@ -4029,7 +4099,7 @@ document.getElementById('flipBtn').addEventListener('click',()=>{
   }
 
   document.getElementById('analyzeBtn').addEventListener('click',initEngine);
-  ['engineHelpBtn','engineHelpTabBtn'].forEach(id=>document.getElementById(id).addEventListener('click',()=>setEngineHelp(!engineHelpEnabled,true)));
+  ['engineHelpBtn','engineHelpTabBtn','lineEngine'].forEach(id=>document.getElementById(id).addEventListener('click',()=>setEngineHelp(!engineHelpEnabled,true)));
   ['setupPositionBtn','practiceSetupBtn'].forEach(id=>document.getElementById(id).addEventListener('click',()=>enterSetupPosition(game.fen())));
   document.getElementById('practiceCurrentBotBtn').addEventListener('click',()=>startBotGame(game.fen(),game.turn(),8,appSnapshot()));
   ['setupTurn','castleWK','castleWQ','castleBK','castleBQ'].forEach(id=>document.getElementById(id).addEventListener('change',updateSetupFen));
@@ -4089,7 +4159,13 @@ document.getElementById('flipBtn').addEventListener('click',()=>{
   document.getElementById('trainBtn').addEventListener('click',startPuzzle);
   document.getElementById('revealBtn').addEventListener('click',revealPuzzle);
 
-  document.querySelectorAll('.tabBtn').forEach(btn=>btn.addEventListener('click',()=>switchTab(btn.dataset.tab)));
+  document.querySelectorAll('.tabBtn').forEach(btn=>btn.addEventListener('click',()=>{
+    switchTab(btn.dataset.tab);
+    window.scrollTo(0,0);
+  }));
+  const settings=document.querySelector('.settings');
+  document.addEventListener('click',e=>{if(!settings.contains(e.target))settings.open=false;});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&settings.open){settings.open=false;settings.querySelector('summary').focus();}});
   document.querySelectorAll('.focusBtn').forEach(btn=>btn.addEventListener('click',()=>{
     currentFocus=btn.dataset.focus;
     document.querySelectorAll('.focusBtn').forEach(b=>b.classList.remove('activeFocus'));
@@ -4161,6 +4237,27 @@ document.getElementById('flipBtn').addEventListener('click',()=>{
     document.body.dataset.theme=themeSelect.value;
     try{localStorage.setItem('chess-coach-theme',themeSelect.value);}catch{}
   });
+  function rankedRows(fen,lines){
+    const rows=[],seen=new Set();
+    for(const line of lines){
+      const root=line.moves[0];
+      if(line.rank!==rows.length+1||line.depth!==lines[0].depth||seen.has(root))break;
+      const best=validateBestMove(fen,root);
+      if(!best.valid)break;
+      seen.add(root);
+      const score=evaluationForFen({score:line.type==='cp'?line.value:null,mate:line.type==='mate'?line.value:null},fen);
+      const row=document.createElement('li');
+      const continuation=pvToSan(fen,line.moves).split(' ').slice(1).join(' ');
+      for(const [tag,value] of [['span',['Best','2nd','3rd'][line.rank-1]],['strong',best.san],['span',continuation],['b',score.label]]){
+        const cell=document.createElement(tag);
+        cell.textContent=value;
+        row.appendChild(cell);
+      }
+      rows.push(row);
+    }
+    return rows;
+  }
+
   const comparisonEngine=document.getElementById('comparisonEngine');
   const comparisonCount=document.getElementById('comparisonCount');
   const comparisonStatus=document.getElementById('comparisonStatus');
@@ -4186,17 +4283,7 @@ document.getElementById('flipBtn').addEventListener('click',()=>{
     comparisonFen=fen;
     comparisonStatus.textContent=name+' is analyzing…';
     function show(lines,done){
-      const nodes=[];
-      for(const line of lines){
-        const best=validateBestMove(fen,line.moves[0]);
-        if(!best.valid)continue;
-        const evalInfo=evaluationForFen({score:line.type==='cp'?line.value:null,mate:line.type==='mate'?line.value:null},fen);
-        const li=document.createElement('li'), title=document.createElement('strong');
-        title.textContent=['Best','2nd','3rd'][line.rank-1]+' · '+best.san+' · '+evalInfo.label;
-        const continuation=document.createElement('div');
-        continuation.textContent=pvToSan(fen,line.moves);
-        li.append(title,continuation);nodes.push(li);
-      }
+      const nodes=rankedRows(fen,lines);
       comparisonLines.replaceChildren(...nodes);
       comparisonStatus.textContent=nodes.length
         ?name+' · depth '+lines[0].depth+' · White’s perspective'+(done?'':' · analyzing…')
